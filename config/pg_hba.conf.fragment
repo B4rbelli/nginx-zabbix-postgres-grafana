@@ -1,0 +1,3 @@
+# Fragmento para /etc/postgresql/15/main/pg_hba.conf (ajuste a versão do PostgreSQL)
+local   all             postgres                                md5
+local   all             all                                     md5

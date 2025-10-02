@@ -1,0 +1,4 @@
+; Fragmento sugerido
+; Ajuste em /etc/php/8.2/fpm/php.ini
+max_execution_time = 600
+date.timezone = America/Sao_Paulo

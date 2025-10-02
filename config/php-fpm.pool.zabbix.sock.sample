@@ -1,0 +1,14 @@
+; Exemplo de pool PHP-FPM para Zabbix (ajuste conforme sua distro/versão)
+; /etc/php/8.2/fpm/pool.d/zabbix.conf (exemplo)
+[zabbix]
+user = www-data
+group = www-data
+listen = /var/run/php/zabbix.sock
+listen.owner = www-data
+listen.group = www-data
+pm = dynamic
+pm.max_children = 20
+pm.start_servers = 2
+pm.min_spare_servers = 2
+pm.max_spare_servers = 5
+php_admin_value[date.timezone] = America/Sao_Paulo
