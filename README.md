@@ -38,90 +38,34 @@ Procedimento automatizado e documentado para instalar e integrar **NGINX**, **PH
     └── pg_hba.conf.fragment
 ```
 
-## 🚀 Uso rápido
-> Execute no **Debian 12** como usuário com sudo.
+# NGINX + Zabbix + PostgreSQL + Grafana (Debian 12)
+
+Este repositório reúne um **procedimento completo e estruturado** para instalar e integrar:
+
+- 🌐 **NGINX** (servidor web e proxy reverso)
+- 🐘 **PostgreSQL** (banco de dados para o Zabbix)
+- 📊 **Zabbix** (monitoramento de infraestrutura)
+- 📈 **Grafana** (dashboards e visualizações, incluindo datasource do Zabbix)
+
+## 📂 O que você vai encontrar aqui
+- **Documentação passo a passo** (`/docs`) → guias curtos em Markdown organizados por etapas (instalação de pacotes, configuração de banco, setup do Zabbix, ajuste do Grafana etc).
+- **Scripts prontos** (`/scripts`) → automações em shell para instalar e configurar os componentes principais.
+- **Exemplos de configuração** (`/config`) → arquivos modelo para NGINX, PHP-FPM, PostgreSQL e Zabbix.
+- **Makefile** → atalhos para rodar a instalação com comandos simples (`make zabbix`, `make grafana`, `make all`).
+- **Script de setup GitHub** (`setup_github.sh`) → ajuda a publicar o projeto rapidamente no seu repositório remoto.
+
+## 🚀 Como usar
+Clone o repositório no seu Debian 12 e siga os passos:
 
 ```bash
-git clone https://github.com/SEU_USUARIO/SEU_REPO.git
-cd SEU_REPO
+git clone https://github.com/B4rbelli/nginx-zabbix-postgres-grafana.git
+cd nginx-zabbix-postgres-grafana
 
-# 1) Checagens
-sudo ./scripts/00_check_env.sh
+# Exemplo: instalar tudo em sequência
+sudo make all
 
-# 2) Instalar base (firmware, ssh, wget, etc.)
-sudo ./scripts/10_install_base.sh
-
-# 3) Configurar sources.list (opcional, se já estiver OK pule)
-sudo ./scripts/20_sources_list.sh
-
-# 4) NGINX + PHP-FPM + PostgreSQL
-sudo ./scripts/30_install_nginx_php_postgres.sh
-sudo ./scripts/40_config_php_nginx.sh
-
-# 5) Zabbix
-sudo ./scripts/50_install_zabbix.sh
-sudo ./scripts/60_config_zabbix_nginx.sh
-
-# 6) Grafana + Plugin Zabbix
-sudo ./scripts/70_install_grafana.sh
-sudo ./scripts/80_grafana_plugins.sh
-
-# 7) Garantir serviços no ar
-sudo ./scripts/90_services_restart.sh
-```
-
-> Após:  
-> - NGINX teste PHP: `http://IP_DO_SERVIDOR/teste.php`  
-> - Zabbix Web: `http://IP_DO_SERVIDOR:8181` (exemplo de porta)  
-> - Grafana: `http://IP_DO_SERVIDOR:3000` (admin/admin)  
-
-## ⚠️ Notas
-- Ajuste domínios, IPs e portas conforme seu ambiente.
-- **Senhas** devem ser definidas por você (scripts sinalizam onde interagir).
-- Este repo foca laboratório/instalação guiada—avalie *hardening* e boas práticas extras para produção.
-
-## 📄 Licença
-MIT
-
----
-
-## 🧰 Atalhos com Makefile
-
-```bash
-# Executar com sudo quando indicado
+# Ou por etapas
 sudo make base
-sudo make sources
-sudo make webdb     # NGINX + PHP-FPM + PostgreSQL
+sudo make webdb
 sudo make zabbix
 sudo make grafana
-sudo make all       # tudo em sequência
-make status
-```
-
-## ⬆️ Publicar no GitHub rapidamente
-```bash
-./setup_github.sh
-# Informe: usuário e nome do repositório
-git push -u origin main
-```
-
----
-
-## 🔗 Repositório remoto
-URL: `https://github.com/B4rbelli/nginx-zabbix-postgres-grafana.git`
-
-### Publicar diretamente
-```bash
-./setup_github.sh
-git push -u origin main
-```
-
-### Ou manualmente
-```bash
-git init
-git add .
-git commit -m "Inicial: NGINX + Zabbix + PostgreSQL + Grafana (Debian 12)"
-git branch -M main
-git remote add origin "https://github.com/B4rbelli/nginx-zabbix-postgres-grafana.git"
-git push -u origin main
-```
